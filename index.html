@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mavluda Dadajonova</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: rgba(242, 242, 242, 1);
+      font-family: sans-serif;
+    }
+
+    @font-face {
+      font-family: Kuunari;
+      src: url(./font/kuunari-bold.woff2);
+      font-display: swap;
+    }
+
+    .date__container {
+      max-width: 390px;
+      margin: 0 auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .date__top {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 159px;
+      padding: 16px;
+      background-color: rgba(255, 253, 244, 1);
+      box-shadow: 0px 3px 4.6px 0px rgba(0, 0, 0, 0.09);
+      border-radius: 0 0 20px 20px;
+      margin-bottom: 11px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .date__label {
+      font-size: 20px;
+      line-height: 100%;
+    }
+
+    .date__title {
+      color: black;
+      text-transform: uppercase;
+      font-family: Kuunari, sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 120%;
+      margin-bottom: 15px;
+
+      span {
+        color: rgba(255, 86, 137, 1);
+        font-weight: 900;
+      }
+    }
+
+    .mobile-content-card {
+      border: 1px solid #FFFFFF;
+      background: linear-gradient(0deg, #363D4E, #363D4E);
+      border-radius: 16px;
+      opacity: 47%;
+      max-width: 300px;
+      width: 100%;
+      padding: 9px 15px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 15;
+      margin-top: -100px;
+      margin-bottom: 40px;
+    }
+
+    .mobile-content-title {
+      font-family: Manrope, sans-serif;
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 16px;
+      line-height: 20px;
+      letter-spacing: 0%;
+      text-align: center;
+      color: white;
+      margin-bottom: 4px;
+    }
+
+    .mobile-content-item {
+      font-family: Manrope, sans-serif;
+      font-weight: 500;
+      font-style: Medium;
+      font-size: 12px;
+      text-align: start;
+      line-height: 18px;
+      letter-spacing: 0%;
+      color: white;
+    }
+
+    .date__image-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .date__bgShadow {
+      position: absolute;
+      width: 247px;
+      height: 246px;
+      background: rgba(255, 79, 132, 1);
+      filter: blur(100px);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .date__hero-image {
+      position: relative;
+      z-index: 1;
+      max-width: 280px;
+      width: 100%;
+      height: auto;
+    }
+
+    .date__button {
+      color: white;
+      background: linear-gradient(264.56deg, #FF3C76 -7.32%, #FF4F84 18.55%, #FF417A 50.84%, #FF5689 76.27%, #FF3C76 108.17%), radial-gradient(54% 51.6% at 50% 5.29%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
+      box-shadow: 0px 4.24px 0px 0px rgba(228, 69, 116, 1);
+      box-shadow: 0px 0px 17.21px 0px rgba(255, 142, 177, 1) inset;
+      border: none;
+      outline: none;
+      width: 100%;
+      height: 89px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(250, 250, 250, 1);
+      font-size: 20px;
+      line-height: 130%;
+      text-transform: uppercase;
+      border-radius: 11.32px;
+      margin-top: -70px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 11;
+    }
+
+    .date__timer {
+      font-size: 30px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .date__subtitle {
+      color: rgba(255, 60, 118, 1);
+      font-size: 28px;
+      line-height: 42px;
+      font-weight: 700;
+      font-family: Kuunari, sans-serif;
+      margin-bottom: 45px;
+    }
+
+    .date__list {
+      list-style: none;
+      margin-bottom: 70px;
+      display: flex;
+      flex-direction: column;
+      gap: 46px;
+    }
+
+    .date__list-item {
+      position: relative;
+      border: 1px solid rgba(255, 60, 118, 1);
+      padding: 33px 13px 11px;
+      border-radius: 15px;
+      font-size: 16px;
+
+      span {
+        font-weight: 700;
+      }
+    }
+
+    .date__list-number {
+      font-family: Kuunari, sans-serif;
+      font-size: 22px;
+      line-height: 23.25px;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(255, 60, 118, 1);
+      border-radius: 15px;
+      font-weight: 400;
+      color: white;
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    @media (max-width: 410px) {
+      .date__title {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .date__hero-image {
+        max-width: 250px;
+      }
+
+      .date__title {
+        font-size: 25px;
+      }
+
+      .date__button {
+        font-size: 18px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="./css/modal.css" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="./css/modal.css" />
+  </noscript>
+</head>
+
+<body>
+  <div class="date">
+    <div class="date__container">
+      <div class="date__top">
+        <p class="date__label">BEPUL</p>
+        <span class="date__info-icon">
+          <img src="./img/information.svg" alt="information" width="24" height="24" loading="lazy">
+        </span>
+      </div>
+      <h1 class="date__title">Er-xotin munosabatlarida <br> sevgini tiklashning <br> <span>5 ta sirli yo'li</span></h1>
+      <div class="date__bgShadow"></div>
+      <img class="date__hero-image" src="./img/hero.avif" alt="mentor" width="376" height="498" loading="lazy">
+      <div class="mobile-content-card">
+        <h3 class="mobile-content-title">Mavluda Dadajanova</h3>
+        <li class="mobile-content-item">5 yillik tarjibaga ega iqtisod fanlari nomzodi hamda moliya bo'yicha expert</li>
+      </div>
+      <button class="date__button registerBtn">Bepul darsni ko'rish</button>
+      <p class="date__timer">02:00</p>
+      <h4 class="date__subtitle">BEPUL DARSDA SIZ:</h4>
+      <ul class="date__list">
+        <li class="date__list-item">
+          <p class="date__list-number">01</p>
+          Qanday qilib er-xotin munosabatlarida <span>sevgini tiklash sirlarini</span>
+        </li>
+        <li class="date__list-item">
+          <p class="date__list-number">02</p>
+          Qanday qilib sevimli va baxtli <span>ayolga aylanishni</span>
+        </li>
+        <li class="date__list-item">
+          <p class="date__list-number">03</p>
+          Eringiz hiyonat qilishiga sabab bo'ladigan munosabatdagi <span>xatolarni o'rganib olasiz</span>
+        </li>
+      </ul>
+      <button class="date__button registerBtn">Bepul darsni ko'rish</button>
+    </div>
+  </div>
+
+
+  <div id="registrationModal" class="homeModal" style="display: none">
+    <div class="homeModalOverlay"></div>
+    <div class="homeFormContainer">
+      <button class="closeButton" id="closeModalBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 12 12" fill="none">
+          <path d="M1 11L11 1M1 1.00001L11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="homeFormTop">
+        <h1 class="homeFormTopTitle">
+          MASTERKLASSGA <br />
+          RO'YXATDAN O'TISH
+        </h1>
+      </div>
+      <form id="registrationForm" name="contact-form">
+        <div class="HomeFormRow">
+          <label class="HomeFormRowLabel" for="name">Ismingizni kiriting:</label>
+          <input class="HomeFormRowInput" type="text" id="name" name="name" autocomplete="name" />
+          <p class="homeFormErrorText" id="nameError" style="display: none">
+            Iltimos, ismingizni kiriting
+          </p>
+        </div>
+        <div class="HomeFormRow">
+          <label class="HomeFormRowLabel" for="phone">Telefon raqamingiz:</label>
+          <div class="phone-input-container">
+            <div class="country-selector">
+              <div class="selected-country" id="selectedCountry">
+                <span id="selectedCountryCode">+998</span>
+                <svg id="dropdownIcon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+              <div class="country-dropdown" id="countryDropdown" style="display: none"></div>
+            </div>
+            <input class="HomeFormRowInput" type="tel" id="phone" name="phone" placeholder="88 888 88 88"
+              autocomplete="tel" />
+          </div>
+          <p class="homeFormErrorText" id="phoneError" style="display: none">
+            ❌ Telefon raqam mos emas!
+          </p>
+        </div>
+        <button type="submit" class="HomeFormBtn" id="submitBtn">
+          Ro'yxatdan o'tish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script defer src="./js/app.js"></script>
+</body>
+
+</html>
